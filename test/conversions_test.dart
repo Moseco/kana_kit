@@ -72,6 +72,8 @@ void main() {
         the(input: '一抹げーむ', shouldBecome: '一抹ge-mu');
         the(input: 'スーパー', shouldBecome: 'suupaa');
         the(input: '缶コーヒー', shouldBecome: '缶koohii');
+        the(input: 'あっー', shouldBecome: 'a-');
+        the(input: 'アッー', shouldBecome: 'a-');
         the(input: 'わにかにがすごいだ', shouldNotBecome: 'wanikani ga sugoi da');
         the(input: 'きんにくまん', shouldBecome: 'kinnikuman');
         the(input: 'んんにんにんにゃんやん', shouldBecome: "nnninninnyan'yan");
@@ -122,6 +124,8 @@ void main() {
         the(input: '一抹げーむ', shouldBecome: '一抹ge-mu');
         the(input: 'スーパー', shouldBecome: 'SUUPAA');
         the(input: '缶コーヒー', shouldBecome: '缶KOOHII');
+        the(input: 'あっー', shouldBecome: 'a-');
+        the(input: 'アッー', shouldBecome: 'A-');
         the(input: 'わにかにがすごいだ', shouldNotBecome: 'WANIKANI GA SUGOI DA');
         the(input: 'きんにくまん', shouldBecome: 'kinnikuman');
         the(input: 'んんにんにんにゃんやん', shouldBecome: "nnninninnyan'yan");
@@ -187,6 +191,7 @@ void main() {
         the(input: 'wi', shouldBecome: 'うぃ');
         the(input: 'スーパー', shouldBecome: 'すうぱあ');
         the(input: 'バンゴー', shouldBecome: 'ばんごう');
+        the(input: 'アッー', shouldBecome: 'あっー');
         the(input: 'only カナ', shouldBecome: 'おんly　かな');
         the(input: 'toukyou, オオサカ', shouldBecome: 'とうきょう、　おおさか');
         the(input: 'IROHANIHOHETO', shouldBecome: 'いろはにほへと');
@@ -207,6 +212,7 @@ void main() {
         the(input: 'wi', shouldBecome: 'wi');
         the(input: 'スーパー', shouldBecome: 'すうぱあ');
         the(input: 'バンゴー', shouldBecome: 'ばんごう');
+        the(input: 'アッー', shouldBecome: 'あっー');
         the(input: 'only カナ', shouldBecome: 'only かな');
         the(input: 'toukyou, オオサカ', shouldBecome: 'toukyou, おおさか');
         the(input: 'IROHANIHOHETO', shouldBecome: 'IROHANIHOHETO');

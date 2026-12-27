@@ -56,7 +56,8 @@ String _katakanaToHiragana(
       // Transform long vowels: 'オー' to 'おう'.
     } else if (previousKana.isNotEmpty && isCharInnerLongDash(char, index)) {
       // Transform previousKana back to romaji, and slice off the vowel.
-      final romaji = toRomaji(previousKana).chars.last;
+      // A lone 'っ' has no romaji, so there is no vowel to lengthen (null).
+      final romaji = toRomaji(previousKana).chars.lastOrNull;
       // However, ensure 'オー' => 'おお' => 'oo' if this is a transform on the
       // way to romaji.
       if (_isCharKatakana(input[index - 1]) &&
