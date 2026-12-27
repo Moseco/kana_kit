@@ -14,8 +14,6 @@ const hiraganaStart = 0x3041;
 const hiraganaEnd = 0x3096;
 const katakanaStart = 0x30a1;
 const katakanaEnd = 0x30fc;
-const kanjiStart = 0x4e00;
-const kanjiEnd = 0x9faf;
 const prolongedSoundMark = 0x30fc;
 const kanaSlashDot = 0x30fb;
 
@@ -37,6 +35,14 @@ const jaPunctuationRanges = [
   _zenkakuSymbolsCurrency,
 ];
 
+const kanjiRanges = [
+  _kanjiIterationMark,
+  _commonCjk,
+  _rareCjk,
+  _compatibilityCjk,
+  _supplementaryCjk,
+];
+
 // All Japanese unicode start and end ranges.
 // Includes kanji, kana, zenkaku Latin chars, punctuations and number ranges.
 final japaneseRanges = [
@@ -45,8 +51,7 @@ final japaneseRanges = [
   _zenkakuUppercase,
   _zenkakuLowercase,
   _zenkakuNumbers,
-  _commonCjk,
-  _rareCjk,
+  ...kanjiRanges,
 ];
 
 const modernEnglish = (0x0000, 0x007f);
@@ -88,5 +93,9 @@ const _hankakuKatakana = (0xff66, 0xff9f);
 const _katakanaPunctuation = (0x30fb, 0x30fc);
 const _kanaPunctuation = (0xff61, 0xff65);
 const _cjkSymbolsPunctuation = (0x3000, 0x303f);
+const _kanjiIterationMark = (0x3005, 0x3005); // 々
 const _commonCjk = (0x4e00, 0x9fff);
 const _rareCjk = (0x3400, 0x4dbf);
+const _compatibilityCjk = (0xf900, 0xfaff); // Variants, such as '﨑'.
+// Unicode planes 2 and 3, which are reserved for rare kanji, such as '𠮟'.
+const _supplementaryCjk = (0x20000, 0x3ffff);

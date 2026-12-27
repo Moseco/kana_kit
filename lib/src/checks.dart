@@ -41,17 +41,10 @@ bool _isCharKatakana(String char) {
   );
 }
 
-bool _isCharKanji(String char) {
-  assert(
-    char.length == 1,
-    'char must be a single character',
-  );
-
-  return _isCharInRange(
-    char,
-    start: kanjiStart,
-    end: kanjiEnd,
-  );
+/// Takes a rune instead of a character, since rare kanji such as '𠮟' consist
+/// of two code units.
+bool _isRuneKanji(int rune) {
+  return kanjiRanges.any((range) => range.$1 <= rune && rune <= range.$2);
 }
 
 bool _isCharUpperCase(String char) {
@@ -116,13 +109,8 @@ bool _isCharEnglishPunctuation(String char) {
   });
 }
 
-bool _isCharJapanese(String char) {
-  assert(
-    char.length == 1,
-    'char must be a single character',
-  );
-
-  return japaneseRanges.any((range) {
-    return _isCharInRange(char, start: range.$1, end: range.$2);
-  });
+/// Takes a rune instead of a character, since rare kanji such as '𠮟' consist
+/// of two code units.
+bool _isRuneJapanese(int rune) {
+  return japaneseRanges.any((range) => range.$1 <= rune && rune <= range.$2);
 }

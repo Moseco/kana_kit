@@ -70,7 +70,7 @@ class KanaKit {
   bool isJapanese(String input) {
     assert(input.isNotEmpty, 'input cannot be empty');
 
-    return input.chars.every(_isCharJapanese);
+    return input.runes.every(_isRuneJapanese);
   }
 
   /// Tests if [input] consists entirely of kana characters.
@@ -128,6 +128,7 @@ class KanaKit {
   /// ```dart
   /// isKanji('刀'); // true
   /// isKanji('切腹'); // true
+  /// isKanji('人々'); // true
   /// isKanji('勢い'); // false
   /// isKanji('あAア'); // false
   /// isKanji('🐸'); // false
@@ -135,7 +136,7 @@ class KanaKit {
   bool isKanji(String input) {
     assert(input.isNotEmpty, 'input cannot be empty');
 
-    return input.chars.every(_isCharKanji);
+    return input.runes.every(_isRuneKanji);
   }
 
   /// Tests if [input] contains a mix of romaji and kana.
@@ -163,8 +164,9 @@ class KanaKit {
     // FIXME: This can be simplified but I can't get my brain
     //  to do it right now.
 
-    // ignore: avoid_bool_literals_in_conditional_expressions
-    final hasKanji = !(!config.passKanji ? chars.any(_isCharKanji) : false);
+    final hasKanji =
+        // ignore: avoid_bool_literals_in_conditional_expressions
+        !(!config.passKanji ? input.runes.any(_isRuneKanji) : false);
 
     return hasKana && hasRomaji && hasKanji;
   }

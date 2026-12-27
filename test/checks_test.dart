@@ -86,6 +86,10 @@ void main() {
       the(input: 'ＭｅＴｏｏ', shouldPass: true);
       the(input: '２０１１年', shouldPass: true);
       the(input: 'ﾊﾝｶｸｶﾀｶﾅ', shouldPass: true);
+      the(input: '人々', shouldPass: true);
+      the(input: '山﨑', shouldPass: true);
+      the(input: '𠮟る', shouldPass: true);
+      the(input: '𠮟る🐸', shouldPass: false);
       the(
         input: '＃ＭｅＴｏｏ、これを前に「ＫＵＲＯＳＨＩＯ」は、'
             '都内で報道陣を前に水中探査ロボットの最終点検の様子を公開しました。'
@@ -156,6 +160,13 @@ void main() {
       final the = checkerTest(kanaKit.isKanji, 'kanji');
       the(input: '切腹', shouldPass: true);
       the(input: '刀', shouldPass: true);
+      the(input: '々', shouldPass: true);
+      the(input: '人々', shouldPass: true);
+      the(input: '㐂', shouldPass: true);
+      the(input: '山﨑', shouldPass: true);
+      the(input: '𠮟', shouldPass: true);
+      the(input: '𠮟責', shouldPass: true);
+      the(input: '𠮟る', shouldPass: false);
       the(input: '🐸', shouldPass: false);
       the(input: 'あ', shouldPass: false);
       the(input: 'ア', shouldPass: false);
@@ -183,6 +194,7 @@ void main() {
         the(input: 'Aあア', shouldPass: true);
         the(input: '２あア', shouldPass: false);
         the(input: 'お腹A', shouldPass: true);
+        the(input: '𠮟るA', shouldPass: true);
         the(input: 'お腹', shouldPass: false);
         the(input: '腹', shouldPass: false);
         the(input: 'A', shouldPass: false);
@@ -200,6 +212,7 @@ void main() {
         the(input: 'Aあア', shouldPass: true);
         the(input: '２あア', shouldPass: false);
         the(input: 'お腹A', shouldPass: false);
+        the(input: '𠮟るA', shouldPass: false);
         the(input: 'お腹', shouldPass: false);
         the(input: '腹', shouldPass: false);
         the(input: 'A', shouldPass: false);

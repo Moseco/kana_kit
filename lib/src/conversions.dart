@@ -57,7 +57,8 @@ String _katakanaToHiragana(
     } else if (previousKana.isNotEmpty && isCharInnerLongDash(char, index)) {
       // Transform previousKana back to romaji, and slice off the vowel.
       // A lone 'っ' has no romaji, so there is no vowel to lengthen (null).
-      final romaji = toRomaji(previousKana).chars.lastOrNull;
+      // Kana such as 'ヷ' stay katakana, so their romaji may be uppercase.
+      final romaji = toRomaji(previousKana).toLowerCase().chars.lastOrNull;
       // However, ensure 'オー' => 'おお' => 'oo' if this is a transform on the
       // way to romaji.
       if (_isCharKatakana(input[index - 1]) &&
@@ -83,9 +84,10 @@ String _katakanaToHiragana(
       }
       continue;
     } else if (!_isCharLongDash(char) && _isCharKatakana(char)) {
-      // Shift charcode.
+      // Shift charcode. 'ヷ', 'ヸ', 'ヹ' and 'ヺ' have no hiragana counterpart,
+      // so they are kept as is.
       final code = char.code + (hiraganaStart - katakanaStart);
-      final hiraChar = String.fromCharCode(code);
+      final hiraChar = code <= hiraganaEnd ? String.fromCharCode(code) : char;
       previousKana = hiraChar;
       hiraChars.add(hiraChar);
       continue;
@@ -155,86 +157,42 @@ class _MappingParser {
   /// Applies the [root] to the [input].
   ///
   /// In other words, converts the [input] using the [root] mapping.
+  ///
+  /// Walks the [input] in a loop instead of recursively, so that long inputs
+  /// don't overflow the stack.
   List<_CharacterConversionToken> apply(String input) {
-    return _newChunk(input, 0);
-  }
+    final chars = input.chars;
+    final tokens = <_CharacterConversionToken>[];
 
-  Map<String, dynamic>? _nextSubtree(
-    Map<String, dynamic> tree,
-    String nextChar,
-  ) {
-    final subtree = tree[nextChar];
+    var start = 0;
+    while (start < chars.length) {
+      var end = start;
+      var value = '';
+      var tree = root;
 
-    if (subtree == null) {
-      return null;
+      // Consume the longest sequence of characters that is in the mapping.
+      while (end < chars.length) {
+        final subtree = tree[chars[end]] as Map<String, dynamic>?;
+        if (subtree == null) {
+          break;
+        }
+
+        // If the node does not have a value, use the consumed characters.
+        value = subtree[''] as String? ?? value + chars[end];
+        tree = subtree;
+        end++;
+      }
+
+      // Pass characters that are not in the mapping through.
+      if (end == start) {
+        value = chars[end];
+        end++;
+      }
+
+      tokens.add(_CharacterConversionToken(start, end, value));
+      start = end;
     }
 
-    // If the next child node does not have a node value, set its node value to
-    // the input.
-    return {
-      '': (tree[''] as String) + nextChar,
-      ...(tree[nextChar] as Map<String, dynamic>),
-    };
-  }
-
-  List<_CharacterConversionToken> _newChunk(
-    String remaining,
-    int currentCursor,
-  ) {
-    // Start parsing a new chunk.
-    final firstChar = remaining.chars.first;
-
-    return _parse(
-      tree: {
-        '': firstChar,
-        ...((root[firstChar] as Map<String, dynamic>?) ?? {}),
-      },
-      remaining: remaining.substring(1),
-      lastCursor: currentCursor,
-      currentCursor: currentCursor + 1,
-    );
-  }
-
-  List<_CharacterConversionToken> _parse({
-    required Map<String, dynamic> tree,
-    required String remaining,
-    required int lastCursor,
-    required int currentCursor,
-  }) {
-    final element = tree[''] as String?;
-
-    if (remaining.isEmpty) {
-      // nothing more to consume, just commit the last chunk and return it
-      // so as to not have an empty element at the end of the result
-
-      return [
-        if (element != null)
-          _CharacterConversionToken(lastCursor, currentCursor, element),
-      ];
-    }
-
-    if (tree.keys.length == 1) {
-      return [
-        _CharacterConversionToken(lastCursor, currentCursor, element!),
-        ..._newChunk(remaining, currentCursor),
-      ];
-    }
-
-    final subtree = _nextSubtree(tree, remaining.chars.first);
-    if (subtree == null) {
-      return [
-        _CharacterConversionToken(lastCursor, currentCursor, element!),
-        ..._newChunk(remaining, currentCursor),
-      ];
-    }
-
-    // Continue parsing current branch.
-
-    return _parse(
-      tree: subtree,
-      remaining: remaining.substring(1),
-      lastCursor: lastCursor,
-      currentCursor: currentCursor + 1,
-    );
+    return tokens;
   }
 }

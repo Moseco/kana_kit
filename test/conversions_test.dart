@@ -81,6 +81,17 @@ void main() {
           input: 'かっぱ　たった　しゅっしゅ ちゃっちゃ　やっつ',
           shouldBecome: 'kappa tatta shusshu chatcha yattsu',
         );
+        group('"v" sounds', () {
+          the(input: 'ヴァイオリン', shouldBecome: 'vaiorin');
+          the(input: 'ゔぁいおりん', shouldBecome: 'vaiorin');
+          the(input: 'ヴィーナス', shouldBecome: 'viinasu');
+          the(input: 'ヴェール', shouldBecome: 'veeru');
+          the(input: 'ヴォーカル', shouldBecome: 'vookaru');
+          the(input: 'ラヴ', shouldBecome: 'ravu');
+          the(input: 'ッヴァ', shouldBecome: 'vva');
+          the(input: 'ヷヸヹヺ', shouldBecome: 'vavivevo');
+          the(input: 'ヷー', shouldBecome: 'vaa');
+        });
         group('small kana', () {
           the(input: 'っ', shouldBecome: '');
           the(input: 'ヶ', shouldBecome: 'ヶ');
@@ -133,6 +144,17 @@ void main() {
           input: 'かっぱ　たった　しゅっしゅ ちゃっちゃ　やっつ',
           shouldBecome: 'kappa tatta shusshu chatcha yattsu',
         );
+        group('"v" sounds', () {
+          the(input: 'ヴァイオリン', shouldBecome: 'VAIORIN');
+          the(input: 'ゔぁいおりん', shouldBecome: 'vaiorin');
+          the(input: 'ヴィーナス', shouldBecome: 'VIINASU');
+          the(input: 'ヴェール', shouldBecome: 'VEERU');
+          the(input: 'ヴォーカル', shouldBecome: 'VOOKARU');
+          the(input: 'ラヴ', shouldBecome: 'RAVU');
+          the(input: 'ッヴァ', shouldBecome: 'VVA');
+          the(input: 'ヷヸヹヺ', shouldBecome: 'VAVIVEVO');
+          the(input: 'ヷー', shouldBecome: 'VAA');
+        });
         group('small kana', () {
           the(input: 'っ', shouldBecome: '');
           the(input: 'ヶ', shouldBecome: 'ヶ');
@@ -174,10 +196,26 @@ void main() {
       the(input: 'nn', shouldBecome: 'んん');
       the(input: 'wi', shouldBecome: 'うぃ');
       the(input: 'WI', shouldBecome: 'ウィ');
+      the(input: 'lwa', shouldBecome: 'ゎ');
+      the(input: 'lwaa', shouldBecome: 'ゎあ');
+      the(input: 'xwaa', shouldBecome: 'ゎあ');
+      the(input: 'bbye', shouldBecome: 'っびぇ');
       the(
         input: r'ワニカニ AiUeO 鰐蟹 12345 @#$%',
         shouldBecome: r'ワニカニ　アいウえオ　鰐蟹　12345　@#$%',
       );
+    });
+
+    group('long inputs do not overflow the stack', () {
+      const length = 100000;
+
+      test('toRomaji', () {
+        check(kanaKit.toRomaji('カ' * length)).equals('ka' * length);
+      });
+
+      test('toKana', () {
+        check(kanaKit.toKana('ka' * length)).equals('か' * length);
+      });
     });
 
     group('toHiragana', () {
@@ -192,6 +230,7 @@ void main() {
         the(input: 'スーパー', shouldBecome: 'すうぱあ');
         the(input: 'バンゴー', shouldBecome: 'ばんごう');
         the(input: 'アッー', shouldBecome: 'あっー');
+        the(input: 'ヷヸヹヺ', shouldBecome: 'ヷヸヹヺ');
         the(input: 'only カナ', shouldBecome: 'おんly　かな');
         the(input: 'toukyou, オオサカ', shouldBecome: 'とうきょう、　おおさか');
         the(input: 'IROHANIHOHETO', shouldBecome: 'いろはにほへと');
@@ -201,6 +240,7 @@ void main() {
         the(input: 'KEFUKOETE', shouldBecome: 'けふこえて');
         the(input: 'ASAKIYUMEMISHI', shouldBecome: 'あさきゆめみし');
         the(input: 'NLTU', shouldBecome: 'んっ');
+        the(input: 'lwaa', shouldBecome: 'ゎあ');
       });
       group('(passRomaji: true)', () {
         final the = converterTest(
@@ -213,6 +253,7 @@ void main() {
         the(input: 'スーパー', shouldBecome: 'すうぱあ');
         the(input: 'バンゴー', shouldBecome: 'ばんごう');
         the(input: 'アッー', shouldBecome: 'あっー');
+        the(input: 'ヷヸヹヺ', shouldBecome: 'ヷヸヹヺ');
         the(input: 'only カナ', shouldBecome: 'only かな');
         the(input: 'toukyou, オオサカ', shouldBecome: 'toukyou, おおさか');
         the(input: 'IROHANIHOHETO', shouldBecome: 'IROHANIHOHETO');
@@ -246,6 +287,7 @@ void main() {
         the(input: 'KEFUKOETE', shouldBecome: 'ケフコエテ');
         the(input: 'ASAKIYUMEMISHI', shouldBecome: 'アサキユメミシ');
         the(input: 'NLTU', shouldBecome: 'ンッ');
+        the(input: 'lwaa', shouldBecome: 'ヮア');
       });
       group('(passRomaji: true)', () {
         final the = converterTest(
